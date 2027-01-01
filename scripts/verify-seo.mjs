@@ -19,8 +19,7 @@ const links = new Map();
 for (const path of paths) {
     const html = readFileSync(`out${path}index.html`, 'utf8');
     const meta = (key) => decode(html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1]);
-    const body = html.replace(/<script[\s\S]*?<\/script>/g, '');
-    links.set(path, [...body.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g)].map((m) => m[1]));
+    links.set(path, [...html.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g)].map((m) => m[1]));
     if (NOT_LISTED.includes(path)) {
         check(!listed.has(path), path, 'should not be in the sitemap');
         continue;
@@ -39,8 +38,8 @@ for (const path of paths) {
     check(canonical?.replace(/\/$/, '') === (SITE + path).replace(/\/$/, ''), path, `canonical is ${canonical}`);
     check(meta('og:url')?.replace(/\/$/, '') === (SITE + path).replace(/\/$/, ''), path, `og:url is ${meta('og:url')}`);
     check(existsSync(`out${meta('og:image')?.replace(SITE, '')}`), path, `no share image ${meta('og:image')}`);
-    check((body.match(/<h1[ >]/g) ?? []).length === 1, path, 'needs exactly one h1');
-    check(!/<img (?![^>]*alt=")/.test(body), path, 'image without alt'); // empty is fine: decoration
+    check((html.match(/<h1[ >]/g) ?? []).length === 1, path, 'needs exactly one h1');
+    check(!/<img (?![^>]*alt=")/.test(html), path, 'image without alt'); // empty is fine: decoration
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) {
         const data = JSON.parse(json);
         for (const item of data.itemListElement ?? []) check(existsSync(`out${item.item.replace(SITE, '')}index.html`), path, `breadcrumb to ${item.item}`);
