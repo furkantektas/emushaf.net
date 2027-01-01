@@ -1,19 +1,31 @@
-import { redirect, RedirectType } from "next/navigation";
-import { CuzPages } from "@/app/ui/quranpages";
-import { createCuz } from "@/interfaces/cuz";
+import type { Metadata } from 'next';
+import { JsonLd } from '@/components/json-ld';
+import { Reader } from '@/components/reader';
+import { CUZ_COUNT, CUZ_NAMES, cuzEnd, cuzStart, medinaPage, span, versesLabel } from '@/lib/mushaf';
+import { breadcrumbs, seo } from '@/lib/seo';
 
-type CuzParams = { params: Promise<{ cuz: string }> };
+type Props = { params: Promise<{ cuz: string }> };
 
-export default async function CuzListPage(props: CuzParams) {
-    const cuz = createCuz((parseInt((await props.params).cuz)));
+export const dynamicParams = false;
+export const generateStaticParams = () => Array.from({ length: CUZ_COUNT }, (_, i) => ({ cuz: String(i + 1) }));
 
-    if (cuz.start < 0 || cuz.end > 604) {
-        redirect("/", RedirectType.replace);
-    }
-
-    return cuz ? <CuzPages cuz={cuz} /> : null;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const cuz = Number((await params).cuz);
+    const pages = span(cuzStart(cuz), cuzEnd(cuz));
+    return seo({
+        title: `${cuz}. Cüz${CUZ_NAMES[cuz] ? ` (${CUZ_NAMES[cuz]} Cüzü)` : ''} Arapça oku, sayfa ${pages}`,
+        description: `Kur’an-ı Kerim’in ${cuz}. cüzünü mushaf sayfalarından Arapça okuyun. ${pages}. sayfalarda; ilk sayfası ${versesLabel(cuzStart(cuz))}. Medine baskısında ${medinaPage(cuzStart(cuz))}. sayfada başlar.`,
+        path: `/cuz/${cuz}/`,
+        image: `cuz-${cuz}`,
+    });
 }
 
-export async function generateStaticParams(): Promise<{ cuz: string }[]> {
-    return Array.from({ length: 30 }, (_, i) => i + 1).map((c) => ({ cuz: c.toString() }));
+export default async function Page({ params }: Props) {
+    const cuz = Number((await params).cuz);
+    return (
+        <>
+            <JsonLd data={breadcrumbs(['Cüzler', '/cuzler/'], [`${cuz}. cüz`, `/cuz/${cuz}/`])} />
+            <Reader initialPage={cuzStart(cuz)} heading={`${cuz}. Cüz`} />
+        </>
+    );
 }

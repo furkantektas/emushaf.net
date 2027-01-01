@@ -1,27 +1,33 @@
-import React from "react";
-import Link from "next/link";
-import BackButton from "@/app/ui/back-button";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Site } from '@/components/site';
+import { CUZ_NAMES, cuzEnd, cuzStart, versesOn } from '@/lib/mushaf';
+import { Surahs } from '@/data/surahs';
+import { seo } from '@/lib/seo';
 
-const juzList = Array.from({ length: 30 }, (_, i) => i + 1);
+export const metadata: Metadata = seo({
+    title: 'Kur’an-ı Kerim cüzleri, sayfa numaraları ve başlangıçları',
+    description: 'Kur’an-ı Kerim’in 30 cüzü: her cüz kaçıncı sayfada, hangi sure ve ayetle başlar. Dokunun, Arapça mushaf sayfasından okuyun.',
+    path: '/cuzler/',
+});
 
-export default function JuzList() {
+export default function CuzList() {
     return (
-        <div className="grow p-0 md:overflow-y-auto mx-auto justify-center ">
-            <div className="w-full lg:max-w-5xl mx-auto p-4">
-                <div className="flex items-center mb-4">
-                    <BackButton />
-                    <h1 className="text-2xl font-bold ml-4">Cüzler</h1>
-                </div>
-                <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                    {juzList.map((cuz) => (
-                        <li key={cuz} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-                            <Link href={`/cuz/${cuz}`} className="flex items-center justify-center p-4 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
-                                <span className="font-medium text-lg">{cuz}. Cüz</span>
+        <Site title="Cüzler" lead="30 cüz, başlangıç ayetleri ve sayfaları.">
+            <ul className="list list-columns">
+                {Array.from({ length: 30 }, (_, i) => i + 1).map((c) => {
+                    const [sura, verse] = versesOn(cuzStart(c)).from;
+                    return (
+                        <li key={c}>
+                            <Link href={`/cuz/${c}`} className="row" prefetch={false}>
+                                <span className="row-no">{c}</span>
+                                <span className="row-name">{c}. cüz{CUZ_NAMES[c] && ` (${CUZ_NAMES[c]})`}<small>{Surahs[sura - 1].name} {verse}. ayetten başlar</small></span>
+                                <span className="row-page">{cuzStart(c)}–{cuzEnd(c)}</span>
                             </Link>
                         </li>
-                    ))}
-                </ul>
-            </div>
-        </div>
+                    );
+                })}
+            </ul>
+        </Site>
     );
 }

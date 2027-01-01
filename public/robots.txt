@@ -22,3 +22,5 @@ User-agent: omgilibot
 User-agent: PerplexityBot
 User-agent: YouBot
 Disallow: /
+
+Sitemap: https://emushaf.net/sitemap.xml

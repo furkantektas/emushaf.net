@@ -5,6 +5,7 @@ const nextConfig = {
         unoptimized: true,
     },
     trailingSlash: true,
+    allowedDevOrigins: ['*.local'],
 };
 
 export default nextConfig;

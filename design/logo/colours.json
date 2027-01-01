@@ -1,0 +1,272 @@
+[
+  {
+    "id": "lapis-altin",
+    "name": "Lapis ve Altın",
+    "group": "core",
+    "ground": "#fdf6e0",
+    "body": "#1f2f9e",
+    "line": "#fdf6e0",
+    "heart": "#b8892b",
+    "use": "Ana logo: site başlığı, belgeler, beyaz ve açık zeminler."
+  },
+  {
+    "id": "lapis-zemin",
+    "name": "Lapis Zemin",
+    "group": "core",
+    "ground": "#1f2f9e",
+    "body": "#fdf6e0",
+    "line": "#1f2f9e",
+    "heart": "#b37d10",
+    "use": "Ana logonun tersi: uygulama simgesi ve lapis yüzeyler."
+  },
+  {
+    "id": "gece",
+    "name": "Gece",
+    "group": "core",
+    "ground": "#0b0e1f",
+    "body": "#4a62d2",
+    "line": "#0b0e1f",
+    "heart": "#f0cf7a",
+    "use": "Gece okuma modu ve koyu ekranlar."
+  },
+  {
+    "id": "kagit",
+    "name": "Kâğıt",
+    "group": "core",
+    "ground": "#fdedb9",
+    "body": "#1f2f9e",
+    "line": "#fdedb9",
+    "heart": "#b8892b",
+    "use": "Mushaf sayfasının sarı kâğıdı üzerinde."
+  },
+  {
+    "id": "murekkep",
+    "name": "Mürekkep",
+    "group": "one-colour",
+    "ground": "#fdf6e0",
+    "body": "#141a45",
+    "line": "#fdf6e0",
+    "heart": "#fdf6e0",
+    "use": "Tek renk baskı, kaşe ve dipnot."
+  },
+  {
+    "id": "ak",
+    "name": "Ak",
+    "group": "one-colour",
+    "ground": "#141a45",
+    "body": "#ffffff",
+    "line": "#141a45",
+    "heart": "#141a45",
+    "use": "Koyu zeminde veya fotoğraf üzerinde tek renk."
+  },
+  {
+    "id": "yaldiz",
+    "name": "Yaldız",
+    "group": "one-colour",
+    "ground": "#141a45",
+    "body": "#f0cf7a",
+    "line": "#141a45",
+    "heart": "#141a45",
+    "use": "Cilt kapağında varak yaldız baskı."
+  },
+  {
+    "id": "tek-lapis",
+    "name": "Tek Lapis",
+    "group": "one-colour",
+    "ground": "#ffffff",
+    "body": "#1f2f9e",
+    "line": "#ffffff",
+    "heart": "#ffffff",
+    "use": "Tek renk ofset baskı, filigran ve mühür."
+  },
+  {
+    "id": "lapis-tonlari",
+    "name": "Lapis Tonları",
+    "group": "tonal",
+    "ground": "#1f2f9e",
+    "body": "#7f97ea",
+    "line": "#1f2f9e",
+    "heart": "#1f2f9e",
+    "use": "Lapis kapaklarda sakin imza."
+  },
+  {
+    "id": "soguk-baski",
+    "name": "Soğuk Baskı",
+    "group": "tonal",
+    "ground": "#fdf6e0",
+    "body": "#dac893",
+    "line": "#fdf6e0",
+    "heart": "#96691c",
+    "use": "Kabartma baskı, antetli kâğıt; bilerek yumuşak, yalnız büyük boyda."
+  },
+  {
+    "id": "gece-tonlari",
+    "name": "Gece Tonları",
+    "group": "tonal",
+    "ground": "#0b0e1f",
+    "body": "#33409a",
+    "line": "#0b0e1f",
+    "heart": "#a9b4f2",
+    "use": "Açılış ekranı ve gece arka planı; bilerek yumuşak, yalnız büyük boyda."
+  },
+  {
+    "id": "altin-tonlari",
+    "name": "Altın Tonları",
+    "group": "tonal",
+    "ground": "#f6dfa0",
+    "body": "#a86f0e",
+    "line": "#f6dfa0",
+    "heart": "#fdf6e0",
+    "use": "Hatıra ve hediye baskıları."
+  },
+  {
+    "id": "servi-tonlari",
+    "name": "Servi Tonları",
+    "group": "tonal",
+    "ground": "#12402f",
+    "body": "#7fb096",
+    "line": "#12402f",
+    "heart": "#12402f",
+    "use": "Yeşil ciltlerde sakin imza."
+  },
+  {
+    "id": "visne-cilt",
+    "name": "Vişne Cilt",
+    "group": "family",
+    "ground": "#6b1528",
+    "body": "#f0cf7a",
+    "line": "#6b1528",
+    "heart": "#1f2f9e",
+    "use": "Klasik vişne deri cilt: özel baskı kapağı."
+  },
+  {
+    "id": "visne",
+    "name": "Vişne",
+    "group": "family",
+    "ground": "#fdf6e0",
+    "body": "#7a1730",
+    "line": "#fdf6e0",
+    "heart": "#dcae52",
+    "use": "Hatim ve cüz duyuruları."
+  },
+  {
+    "id": "iznik",
+    "name": "İznik",
+    "group": "family",
+    "ground": "#fbfaf4",
+    "body": "#1f2f9e",
+    "line": "#fbfaf4",
+    "heart": "#f07a5a",
+    "use": "İznik çinisi: kültür ve sanat paylaşımları."
+  },
+  {
+    "id": "firuze",
+    "name": "Firuze",
+    "group": "family",
+    "ground": "#f4f8f2",
+    "body": "#0a7a83",
+    "line": "#f4f8f2",
+    "heart": "#f6dfa0",
+    "use": "Çini firuzesi: bahar ve yeni özellik duyuruları."
+  },
+  {
+    "id": "kubbe",
+    "name": "Kubbe",
+    "group": "family",
+    "ground": "#0b6872",
+    "body": "#fdf6e0",
+    "line": "#0b6872",
+    "heart": "#bd4029",
+    "use": "Firuze kubbe: cuma paylaşımları."
+  },
+  {
+    "id": "zumrut",
+    "name": "Zümrüt",
+    "group": "family",
+    "ground": "#fdf6e0",
+    "body": "#0f6b4a",
+    "line": "#fdf6e0",
+    "heart": "#f0cf7a",
+    "use": "Salavat ve dua paylaşımları."
+  },
+  {
+    "id": "ravza",
+    "name": "Ravza",
+    "group": "family",
+    "ground": "#0c3d2c",
+    "body": "#fdf6e0",
+    "line": "#0c3d2c",
+    "heart": "#0f6b4a",
+    "use": "Yeşil kubbenin sükûneti: Mevlid Kandili kapağı."
+  },
+  {
+    "id": "ramazan",
+    "name": "Ramazan",
+    "group": "family",
+    "ground": "#141a45",
+    "body": "#f0cf7a",
+    "line": "#141a45",
+    "heart": "#7a1730",
+    "use": "Ramazan boyunca simge ve afiş."
+  },
+  {
+    "id": "kadir",
+    "name": "Kadir Gecesi",
+    "group": "family",
+    "ground": "#0b0e1f",
+    "body": "#425ac9",
+    "line": "#f0cf7a",
+    "heart": "#fdf6e0",
+    "use": "Yalnız Kadir Gecesi: ışık çizgisi altına döner."
+  },
+  {
+    "id": "kandil",
+    "name": "Kandil",
+    "group": "family",
+    "ground": "#26152c",
+    "body": "#95699b",
+    "line": "#26152c",
+    "heart": "#f8e6b0",
+    "use": "Regaib, Miraç ve Berat geceleri."
+  },
+  {
+    "id": "ortu",
+    "name": "Örtü",
+    "group": "family",
+    "ground": "#f1e8d4",
+    "body": "#111111",
+    "line": "#d9ab4f",
+    "heart": "#d9ab4f",
+    "use": "Siyah örtü, altın işleme: hac ve umre dönemi."
+  },
+  {
+    "id": "gumus",
+    "name": "Gümüş",
+    "group": "family",
+    "ground": "#1c2433",
+    "body": "#cdd3dc",
+    "line": "#1c2433",
+    "heart": "#1f2f9e",
+    "use": "Gümüş kakma, lapis taş: kış ve sade kurumsal kullanım."
+  },
+  {
+    "id": "ebru",
+    "name": "Ebru",
+    "group": "family",
+    "ground": "#e9dcc3",
+    "body": "#24506b",
+    "line": "#e9dcc3",
+    "heart": "#e8a08a",
+    "use": "Ebru kâğıdı: yan kâğıdı ve kitap ayracı."
+  },
+  {
+    "id": "bayram",
+    "name": "Bayram",
+    "group": "family",
+    "ground": "#fdebdf",
+    "body": "#b8322a",
+    "line": "#fdebdf",
+    "heart": "#f8e6b0",
+    "use": "Ramazan ve Kurban Bayramı tebriği."
+  }
+]
