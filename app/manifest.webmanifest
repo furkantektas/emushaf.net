@@ -1,11 +1,12 @@
 {
     "id": "emushaf",
-    "name": "eMushaf - Kuran Oku",
+    "name": "eMushaf: Kur’an-ı Kerim oku",
     "short_name": "eMushaf",
-    "description": "Kuran-ı Kerim'i okuyun",
+    "description": "Kur’an-ı Kerim’i Arapça mushaf sayfalarından okuyun.",
     "start_url": "/",
+    "scope": "/",
     "display": "standalone",
-    "background_color": "#fdedb9",
+    "background_color": "#f2f5fb",
     "icons": [
         {
             "src": "/web-app-manifest-192x192.png",
@@ -26,31 +27,33 @@
             "purpose": "any"
         }
     ],
-    "theme_color": "#fdedb9",
+    "theme_color": "#f2f5fb",
     "categories": [
         "education",
         "books",
         "reference"
     ],
-    "orientation": "portrait",
     "lang": "tr",
     "shortcuts": [
         {
-            "name": "Kuran-ı Kerim",
-            "short_name": "Kuran",
-            "description": "Kuran-ı Kerim'i okuyun",
-            "url": "/",
+            "name": "Sureler",
+            "url": "/sureler/",
             "icons": [
                 {
-                    "src": "/favicon.ico",
-                    "sizes": "any",
-                    "type": "image/x-icon"
-                },
+                    "src": "/web-app-manifest-192x192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Cüzler",
+            "url": "/cuzler/",
+            "icons": [
                 {
-                    "src": "/web-app-manifest-512x512.png",
-                    "sizes": "512x512",
-                    "type": "image/png",
-                    "purpose": "any"
+                    "src": "/web-app-manifest-192x192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
                 }
             ]
         }

@@ -1,25 +1,37 @@
-import { Surah } from '../../../interfaces/surah';
-import { Surahs } from '../../../data/surahs';
-import { redirect, RedirectType } from "next/navigation";
-import { SurahPages } from "@/app/ui/quranpages";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { JsonLd } from '@/components/json-ld';
+import { Reader } from '@/components/reader';
+import { Surahs } from '@/data/surahs';
+import { medinaStart, span, whereIs } from '@/lib/mushaf';
+import { breadcrumbs, seo } from '@/lib/seo';
 
-type SurahParams = { params: Promise<{ sure: string }> };
+type Props = { params: Promise<{ sure: string }> };
 
-export default async function Sure(props: SurahParams) {
-    const params = await props.params;
-    const sure = getSurahByURL(params.sure);
+export const dynamicParams = false;
+export const generateStaticParams = () => Surahs.map((s) => ({ sure: s.url }));
 
-    if (!sure) {
-        redirect("/", RedirectType.replace);
-    }
+const find = async (params: Props['params']) => {
+    const { sure } = await params;
+    return Surahs.find((s) => s.url === sure) ?? notFound();
+};
 
-    return <SurahPages surah={sure} />;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const s = await find(params);
+    return seo({
+        title: `${s.name} Suresi${s.alias ? ` (${s.alias})` : ''} Arapça oku, sayfa ${span(s.start, s.end)}`,
+        description: `${s.name} Suresi’ni mushaf sayfalarından Arapça okuyun. ${s.revealed}, ${s.verses} ayet; ${whereIs(s)}. Medine baskısında ${medinaStart(s.order)}. sayfada başlar.`,
+        path: `/sure/${s.url}/`,
+        image: `sure-${s.url}`,
+    });
 }
 
-function getSurahByURL(sure: string): Surah | undefined {
-    return Surahs.find((s) => s.url === sure);
-}
-
-export async function generateStaticParams(): Promise<{ sure: string }[]> {
-    return Surahs.map((s) => ({ sure: s.url }));
+export default async function Page({ params }: Props) {
+    const s = await find(params);
+    return (
+        <>
+            <JsonLd data={breadcrumbs(['Sureler', '/sureler/'], [`${s.name} Suresi`, `/sure/${s.url}/`])} />
+            <Reader initialPage={s.start} heading={`${s.name} Suresi`} />
+        </>
+    );
 }

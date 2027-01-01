@@ -1,0 +1,6 @@
+/* Written by scripts/sura-font.py. Sura names from QUL (qul.tarteel.ai), CC BY 4.0. */
+@font-face { font-family: 'Sure Adlari'; src: url('./fonts/sure-adlari-sik.woff2') format('woff2'); font-display: block; unicode-range: U+E012, U+E020, U+E024, U+E030, U+E037-E038, U+E03E, U+E043, U+E04E; }
+@font-face { font-family: 'Sure Adlari'; src: url('./fonts/sure-adlari-1.woff2') format('woff2'); font-display: block; unicode-range: U+E001-E011, U+E013-E01B; }
+@font-face { font-family: 'Sure Adlari'; src: url('./fonts/sure-adlari-2.woff2') format('woff2'); font-display: block; unicode-range: U+E01C-E01F, U+E021-E023, U+E025-E02F, U+E031-E036, U+E039-E03B; }
+@font-face { font-family: 'Sure Adlari'; src: url('./fonts/sure-adlari-3.woff2') format('woff2'); font-display: block; unicode-range: U+E03C-E03D, U+E03F-E042, U+E044-E04D, U+E04F-E058; }
+@font-face { font-family: 'Sure Adlari'; src: url('./fonts/sure-adlari-4.woff2') format('woff2'); font-display: block; unicode-range: U+E059-E072; }

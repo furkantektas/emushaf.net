@@ -1,0 +1,9 @@
+/** The Sekiz star at 32 px, where one unit is one pixel. Drawn by design/logo/star.mjs; colours follow the theme. */
+export function Logo() {
+    return (
+        <svg className="logo" viewBox="0 0 32 32" aria-hidden>
+            <path className="logo-heart" d="M16 10.2L17.7 11.9L20.1 11.9L20.1 14.3L21.8 16L20.1 17.7L20.1 20.1L17.7 20.1L16 21.8L14.3 20.1L11.9 20.1L11.9 17.7L10.2 16L11.9 14.3L11.9 11.9L14.3 11.9Z" />
+            <path className="logo-body" fillRule="evenodd" d="M16 0.44L20.56 5L27 5L27 11.44L31.56 16L27 20.56L27 27L20.56 27L16 31.56L11.44 27L5 27L5 20.56L0.44 16L5 11.44L5 5L11.44 5ZM16 4.69L19.31 8L24 8L24 12.69L27.31 16L24 19.31L24 24L19.31 24L16 27.31L12.69 24L8 24L8 19.31L4.69 16L8 12.69L8 8L12.69 8ZM16 6.1L18.9 9L23 9L23 13.1L25.9 16L23 18.9L23 23L18.9 23L16 25.9L13.1 23L9 23L9 18.9L6.1 16L9 13.1L9 9L13.1 9ZM16 10.34L17.66 12L20 12L20 14.34L21.66 16L20 17.66L20 20L17.66 20L16 21.66L14.34 20L12 20L12 17.66L10.34 16L12 14.34L12 12L14.34 12Z" />
+        </svg>
+    );
+}
